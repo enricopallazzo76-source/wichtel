@@ -42,7 +42,7 @@ POSTER_B64 = b64("ignition_poster.jpg")
 
 PAGE = f"""
 <!doctype html>
-<html>
+<html lang="de">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -58,17 +58,22 @@ PAGE = f"""
   video {{
     width: 100%; height: 100%; object-fit: cover; display: block; background: #000;
   }}
+  /* Only the button and the key area react to taps, the rest of the screen does not. */
   #start {{
     position: absolute; inset: 0; display: flex; align-items: flex-end;
-    justify-content: center; padding-bottom: 12vh; cursor: pointer;
+    justify-content: center; padding-bottom: 12vh; pointer-events: none;
     background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 45%);
     transition: opacity .6s ease;
   }}
-  #start span {{
-    font-size: clamp(1.1rem, 4.5vw, 1.7rem); letter-spacing: .12em;
-    text-transform: uppercase; padding: .9rem 1.6rem;
-    border: 1px solid rgba(243,233,210,.7); border-radius: 999px;
-    background: rgba(0,0,0,.35); animation: pulse 2.2s ease-in-out infinite;
+  #btn {{
+    pointer-events: auto; cursor: pointer; font: inherit; color: inherit;
+    font-size: clamp(1.2rem, 5vw, 1.9rem); letter-spacing: .12em;
+    padding: .9rem 1.6rem; border: 0; outline: none; background: none;
+    text-shadow: 0 2px 12px rgba(0,0,0,.8);
+    animation: pulse 2.2s ease-in-out infinite;
+  }}
+  #hot {{
+    position: absolute; cursor: pointer; z-index: 2;
   }}
   @keyframes pulse {{ 50% {{ opacity: .45; }} }}
   #reveal {{
@@ -84,8 +89,9 @@ PAGE = f"""
 <body>
 <div id="stage">
   <video id="v" poster="data:image/jpeg;base64,{POSTER_B64}" playsinline preload="auto"></video>
-  <div id="start"><span>Turn the key</span></div>
-  <div id="reveal"><h3>more to follow</h3></div>
+  <div id="hot" aria-label="Motor Starten"></div>
+  <div id="start"><button id="btn" type="button">Motor Starten</button></div>
+  <div id="reveal"><h3>Mehr folgt in Kürze</h3></div>
 </div>
 <script>
   const v = document.getElementById('v');
@@ -103,6 +109,7 @@ PAGE = f"""
     if (played) return;
     played = true;
     start.classList.add('hidden');
+    hot.style.display = 'none';
     v.muted = false;   // allowed: this runs inside a tap
     v.volume = 1.0;
     v.play().catch(() => {{
@@ -112,8 +119,27 @@ PAGE = f"""
     }});
   }}
 
-  start.addEventListener('click', go);
-  v.addEventListener('click', go);
+  // Key area in video pixels (1280x720): ignition, key fob and fingers on the start frame.
+  const VW = 1280, VH = 720;
+  const HOT = {{ x: 440, y: 300, w: 400, h: 370 }};
+  const stage = document.getElementById('stage');
+  const hot = document.getElementById('hot');
+
+  // The video is shown with object-fit: cover, so map the key area to screen pixels.
+  function layout() {{
+    const cw = stage.clientWidth, ch = stage.clientHeight;
+    const s = Math.max(cw / VW, ch / VH);
+    const ox = (cw - VW * s) / 2, oy = (ch - VH * s) / 2;
+    hot.style.left = (ox + HOT.x * s) + 'px';
+    hot.style.top = (oy + HOT.y * s) + 'px';
+    hot.style.width = (HOT.w * s) + 'px';
+    hot.style.height = (HOT.h * s) + 'px';
+  }}
+  layout();
+  window.addEventListener('resize', layout);
+
+  document.getElementById('btn').addEventListener('click', go);
+  hot.addEventListener('click', go);
   // Stay on the last frame (key turned, engine running), then fade in the reveal.
   v.addEventListener('ended', () => setTimeout(() => reveal.classList.add('shown'), 800));
 </script>
