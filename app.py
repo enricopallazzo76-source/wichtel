@@ -6,21 +6,38 @@ st.set_page_config(page_title="wichtel", layout="centered")
 st.markdown(
     """
     <style>
-    .block-container {
-        min-height: 90vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+    /* Full-height page; everything centered both ways */
+    [data-testid="stMainBlockContainer"] {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 1rem !important;
     }
-    div[data-testid="stButton"] {
-        display: flex;
-        justify-content: center;
+    [data-testid="stVerticalBlock"] {
+        width: 100% !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
-    div[data-testid="stButton"] button {
-        padding: 1.5rem 2.5rem;
+    [data-testid="stElementContainer"] {
+        width: auto !important;
+        max-width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
     }
-    div[data-testid="stButton"] button p {
-        font-size: 1.8rem;
+    [data-testid="stButton"] {
+        display: flex !important;
+        justify-content: center !important;
+    }
+    [data-testid="stButton"] button {
+        padding: 1.25rem 2rem !important;
+        max-width: 100% !important;
+    }
+    [data-testid="stButton"] button p {
+        font-size: clamp(1.25rem, 5vw, 1.8rem) !important;
+        white-space: nowrap;
     }
     </style>
     """,
