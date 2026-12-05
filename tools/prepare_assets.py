@@ -17,9 +17,6 @@ im = Image.open(src / "Nuerburgring-Classic-Historic-Championship-6.jpg").conver
 im.thumbnail((1600, 1600))
 im.save(out / "escort-sunset.jpg", quality=78, optimize=True, progressive=True)
 
-im = Image.open(src / "Nuerburgring-Classic-Tourenwagen-8-768x512.jpg").convert("RGB")
-im.save(out / "pitlane.jpg", quality=85, optimize=True, progressive=True)
-
 bmw = Image.open(src / "BMW-E39-M3-Mobil-DTM.webp")
 print("bmw", bmw.mode, bmw.size, "alpha:", bmw.getchannel("A").getextrema() if "A" in bmw.mode else None)
 bmw.save(out / "bmw-m3.webp", quality=85, method=6)

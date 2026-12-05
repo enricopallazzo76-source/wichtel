@@ -78,7 +78,6 @@ def build_page() -> str:
         "HERO": data_uri(ASSETS / "img" / "hero-end.jpg"),
         "ESCORT": data_uri(ASSETS / "img" / "escort-sunset.jpg"),
         "ANREISE": data_uri(ASSETS / "img" / "anreise.jpg"),
-        "PITLANE": data_uri(ASSETS / "img" / "pitlane.jpg"),
         "BMW": data_uri(ASSETS / "img" / "bmw-m3.webp"),
         "PROGRAMME": programme.render(),
         "STAND": programme.STAND,
