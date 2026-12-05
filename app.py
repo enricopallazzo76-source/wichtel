@@ -64,7 +64,12 @@ def build_page() -> str:
     }.items():
         css = css.replace(f"%%{key}%%", data_uri(ASSETS / "fonts" / name))
 
-    js = (PAGE_DIR / "script.js").read_text().replace("%%VIDEO%%", b64(ASSETS / "ignition.mp4"))
+    js = (
+        (PAGE_DIR / "script.js")
+        .read_text()
+        .replace("%%VIDEO%%", b64(ASSETS / "ignition.mp4"))
+        .replace("%%ROUTE_VIDEO%%", b64(ASSETS / "anreise.mp4"))
+    )
 
     html = (PAGE_DIR / "template.html").read_text()
     values = {
@@ -72,6 +77,7 @@ def build_page() -> str:
         "LOGO": data_uri(ASSETS / "nc-logo.svg"),
         "HERO": data_uri(ASSETS / "img" / "hero-end.jpg"),
         "ESCORT": data_uri(ASSETS / "img" / "escort-sunset.jpg"),
+        "ANREISE": data_uri(ASSETS / "img" / "anreise.jpg"),
         "PITLANE": data_uri(ASSETS / "img" / "pitlane.jpg"),
         "BMW": data_uri(ASSETS / "img" / "bmw-m3.webp"),
         "PROGRAMME": programme.render(),

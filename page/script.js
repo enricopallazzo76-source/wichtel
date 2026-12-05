@@ -18,6 +18,25 @@
     reveal();
   }
 
+  // "Anreise" animation: embedded the same way, plays muted and looping while on screen.
+  var route = document.getElementById('route');
+  try {
+    var rbin = atob("%%ROUTE_VIDEO%%");
+    var rbytes = new Uint8Array(rbin.length);
+    for (var k = 0; k < rbin.length; k++) rbytes[k] = rbin.charCodeAt(k);
+    route.src = URL.createObjectURL(new Blob([rbytes], { type: 'video/mp4' }));
+    route.muted = true;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var pr = route.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else route.pause();
+        });
+      }, { threshold: 0.35 }).observe(route);
+    }
+  } catch (e) { /* the poster image stays visible */ }
+
   // Tap area around ignition, key fob and hand (video pixels, 1280x720).
   var VW = 1280, VH = 720, FOCUS = 0.42;
   var HOT = { x: 440, y: 300, w: 400, h: 370 };
