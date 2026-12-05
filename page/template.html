@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einladung Nürburgring Classic</title>
+<style>
+%%CSS%%
+</style>
+</head>
+<body class="locked">
+
+<!-- Step 1: the ignition video -->
+<div id="intro">
+  <video id="v" poster="%%POSTER%%" playsinline preload="auto"></video>
+  <div id="hot" aria-label="Motor Starten"></div>
+  <div id="start"><button id="btn" type="button">Motor Starten</button></div>
+</div>
+
+<!-- Step 2: the invitation -->
+<div id="site">
+  <header id="top">
+    <a class="logo" href="https://nuerburgringclassic.de/" target="_blank" rel="noopener">
+      <img src="%%LOGO%%" alt="ADAC Nürburgring Classic">
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <img class="hero-bg" src="%%HERO%%" alt="">
+      <div class="hero-shade"></div>
+      <div class="hero-in">
+        <p class="eyebrow h1">11.–13. Juni 2027 · Nürburgring</p>
+        <h1 class="h2">Einladung zu dem Nürburgring Classic Rennen am 13.06&nbsp;- Nordschleife</h1>
+        <div class="count h3" id="count" aria-live="off">
+          <div><b id="cd-d">--</b><span>Tage</span></div>
+          <div><b id="cd-h">--</b><span>Std</span></div>
+          <div><b id="cd-m">--</b><span>Min</span></div>
+          <div><b id="cd-s">--</b><span>Sek</span></div>
+        </div>
+        <a class="scroll h4" href="#beschreibung" aria-label="Weiter nach unten">
+          <span>Scrollen</span><i></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec light" id="beschreibung">
+      <div class="wrap narrow">
+        <p class="kicker rv">Worum es geht</p>
+        <h2 class="rv">Ein Tag voller Motorsport</h2>
+        <p class="lead rv">
+          Platzhaltertext: Hier steht bald eine kurze Beschreibung, warum wir
+          dorthin fahren, was uns an diesem Sonntag erwartet und worauf du dich
+          freuen darfst. Lorem ipsum dolor sit amet, consetetur sadipscing elitr,
+          sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat.
+        </p>
+      </div>
+    </section>
+
+    <figure class="bleed rv">
+      <img src="%%ESCORT%%" alt="Historischer Ford Escort im Abendlicht auf der Rennstrecke">
+    </figure>
+
+    <section class="sec navy" id="anreise">
+      <div class="wrap">
+        <p class="kicker rv">Die Anreise</p>
+        <h2 class="rv">Wir zwei auf dem Weg zur Strecke</h2>
+        <div class="slot rv" role="img" aria-label="Platzhalter für die Animation unserer Anreise">
+          <div class="slot-in">
+            <span class="tag">Platzhalter</span>
+            <p>Hier kommt die Animation hin:<br>wir im Auto auf dem Weg zur Nordschleife.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <figure class="inset rv">
+      <img src="%%PITLANE%%" alt="Startaufstellung historischer Tourenwagen in der Boxengasse">
+    </figure>
+
+    <section class="sec light" id="programm">
+      <div class="wrap">
+        <p class="kicker rv">Sonntag, 13. Juni 2027</p>
+        <h2 class="rv">Das Programm</h2>
+        <p class="lead rv">Rennen auf dem Grand-Prix-Kurs, dazu Sonderläufe auf der Nordschleife. Die Zeiten sind vorläufig.</p>
+        <div class="prog">
+%%PROGRAMME%%
+        </div>
+        <p class="note rv">
+          Vorläufig, Angaben ohne Gewähr, Änderungen vorbehalten. Stand: %%STAND%%.
+          <a href="%%SOURCE%%" target="_blank" rel="noopener">Aktuelles Programm beim Veranstalter</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="sec navy closing" id="bis-bald">
+      <div class="wrap">
+        <img class="bmw rv" src="%%BMW%%" alt="BMW M3 DTM Rennwagen">
+        <h2 class="rv">Bis bald an der Strecke</h2>
+        <a class="btn rv" href="https://nuerburgringclassic.de/" target="_blank" rel="noopener">Zur offiziellen Seite</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Privates Geschenk. Bilder und Logo: ADAC Nürburgring Classic / DAMC Veranstaltungs-GmbH.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+%%JS%%
+</script>
+</body>
+</html>
